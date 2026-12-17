@@ -6,11 +6,16 @@ return [
     'sheet_token' => env('SHEET_TOKEN'),
     'wa' => env('COMPANY_WA', '628xxxxxxxxxx'),
     'bank' => env('COMPANY_BANK', 'BCA 000000000 a.n. Adsa Trans Wisata'),
-    // Contoh paket & harga, ganti dengan yang asli
+    // Paket wisata (per orang) + armada sewa (per hari, include BBM)
     'packages' => [
-        'bromo' => ['name' => 'Open Trip Bromo', 'price' => 450000, 'unit' => 'orang'],
-        'jogja' => ['name' => 'Wisata Jogja 3 Hari', 'price' => 1250000, 'unit' => 'orang'],
-        'bali'  => ['name' => 'Tour Bali 4 Hari', 'price' => 2350000, 'unit' => 'orang'],
-        'hiace' => ['name' => 'Sewa Hiace + Driver', 'price' => 1300000, 'unit' => 'hari'],
+        // Wisata
+        ['name' => 'Open Trip Bromo', 'price' => 450000, 'unit' => 'orang', 'units' => null, 'photo' => null],
+        ['name' => 'Wisata Jogja 3 Hari', 'price' => 1250000, 'unit' => 'orang', 'units' => null, 'photo' => null],
+        ['name' => 'Tour Bali 4 Hari', 'price' => 2350000, 'unit' => 'orang', 'units' => null, 'photo' => null],
+        // Armada — include BBM + driver
+        ['name' => 'Toyota Commuter + Driver', 'price' => 1300000, 'unit' => 'hari', 'units' => 4, 'photo' => null],
+        ['name' => 'Toyota Premio + Driver', 'price' => 900000, 'unit' => 'hari', 'units' => 1, 'photo' => null],
+        ['name' => 'Isuzu Elf + Driver', 'price' => 1500000, 'unit' => 'hari', 'units' => 1, 'photo' => null],
+        ['name' => 'Bus + Driver', 'price' => 2500000, 'unit' => 'hari', 'units' => 1, 'photo' => null],
     ],
 ];

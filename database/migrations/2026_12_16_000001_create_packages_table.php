@@ -11,11 +11,17 @@ return new class extends Migration {
             $t->id();
             $t->string('name');
             $t->unsignedBigInteger('price');
-            $t->string('unit');
+            $t->string('unit'); // orang | hari
+            $t->unsignedSmallInteger('units')->nullable(); // jumlah unit armada (opsional)
             $t->string('photo')->nullable();
             $t->timestamps();
         });
-        foreach (config('adsa.packages') as $p) DB::table('packages')->insert($p);
+        foreach (config('adsa.packages') as $p) {
+            DB::table('packages')->insert(array_merge($p, [
+                'created_at' => now(),
+                'updated_at' => now(),
+            ]));
+        }
     }
     public function down(): void { Schema::dropIfExists('packages'); }
 };

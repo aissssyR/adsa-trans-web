@@ -1,0 +1,29 @@
+<?php
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\{DB, Schema};
+
+return new class extends Migration {
+    public function up(): void {
+        Schema::create('packages', function (Blueprint $t) {
+            $t->id(); $t->string('nama'); $t->string('durasi');
+            $t->unsignedBigInteger('harga'); $t->text('deskripsi'); $t->timestamps();
+        });
+        Schema::create('bookings', function (Blueprint $t) {
+            $t->id(); $t->string('kode')->unique();
+            $t->foreignId('package_id')->constrained();
+            $t->string('nama'); $t->string('telepon'); $t->date('tanggal');
+            $t->unsignedInteger('peserta'); $t->unsignedBigInteger('harga');
+            $t->unsignedBigInteger('total'); $t->unsignedBigInteger('dibayar')->default(0);
+            $t->string('status')->default('baru'); $t->boolean('tersinkron')->default(false);
+            $t->timestamps();
+        });
+        // Contoh data: ganti dengan paket & harga asli
+        foreach ([['Bromo Sunrise','2 hari 1 malam',750000,'Jeep, penginapan, tiket masuk.'],
+                  ['Jogja Heritage','3 hari 2 malam',1250000,'Borobudur, Prambanan, Malioboro.'],
+                  ['Bali Santai','4 hari 3 malam',2850000,'Hotel, transport, pemandu.']] as [$n,$d,$h,$x]) {
+            DB::table('packages')->insert(['nama'=>$n,'durasi'=>$d,'harga'=>$h,'deskripsi'=>$x]);
+        }
+    }
+    public function down(): void { Schema::dropIfExists('bookings'); Schema::dropIfExists('packages'); }
+};

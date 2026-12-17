@@ -13,9 +13,10 @@ return [
         ['name' => 'Wisata Jogja 3 Hari', 'price' => 1250000, 'unit' => 'orang', 'units' => null, 'photo' => null],
         ['name' => 'Tour Bali 4 Hari', 'price' => 2350000, 'unit' => 'orang', 'units' => null, 'photo' => null],
         // Armada — include BBM + driver
+        // 4 Commuter, 1 Premio, 1 Elf Long, 1 Bus
         ['name' => 'Toyota Commuter + Driver', 'price' => 1300000, 'unit' => 'hari', 'units' => 4, 'photo' => null],
         ['name' => 'Toyota Premio + Driver', 'price' => 900000, 'unit' => 'hari', 'units' => 1, 'photo' => null],
-        ['name' => 'Isuzu Elf + Driver', 'price' => 1500000, 'unit' => 'hari', 'units' => 1, 'photo' => null],
+        ['name' => 'Isuzu Elf Long + Driver', 'price' => 1500000, 'unit' => 'hari', 'units' => 1, 'photo' => null],
         ['name' => 'Bus + Driver', 'price' => 2500000, 'unit' => 'hari', 'units' => 1, 'photo' => null],
     ],
 ];

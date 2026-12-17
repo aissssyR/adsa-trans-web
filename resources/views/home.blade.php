@@ -171,10 +171,10 @@
   /* ===== NAV ===== */
   header.site-header {
     position: absolute;
-    top: 42px;
+    top: 52px;
     left: 0; right: 0;
     z-index: 40;
-    padding: 18px 0;
+    padding: 22px 0;
   }
   .nav {
     display: flex;
@@ -213,8 +213,9 @@
   .nav-links a:hover { color: #fff; }
   @media (max-width: 900px) {
     .nav-links { display: none; }
-    header.site-header { top: auto; position: relative; background: var(--black); padding: 14px 0; }
+    header.site-header { top: auto; position: relative; background: var(--black); padding: 16px 0; }
     .logo { color: #fff; }
+    .hero-inner { padding-top: 48px; }
   }
 
   /* ===== HERO ===== */
@@ -242,7 +243,7 @@
   .hero-inner {
     position: relative;
     z-index: 2;
-    padding: 0 0 72px;
+    padding: 140px 0 72px;
     max-width: 640px;
   }
   .hero-tag {
@@ -427,8 +428,8 @@
   .fleet { padding: 100px 0; }
   .fleet-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
   }
   .fleet-card {
     border: 1px solid var(--line);

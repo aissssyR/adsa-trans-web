@@ -6,7 +6,40 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 
 class SiteController extends Controller {
-    public function home() { return view('home', ['packages' => Package::all()]); }
+    public function home() {
+        $this->syncPackagesFromConfig();
+        return view('home', ['packages' => Package::all()]);
+    }
+
+    /**
+     * Sinkron armada & paket dari config/adsa.php.
+     * - Hapus nama lama (mis. "Sewa Hiace + Driver") yang tidak ada di config
+     * - Insert / update yang ada di config
+     * Aman dipanggil berulang; foto yang sudah di-upload admin tidak ditimpa.
+     */
+    private function syncPackagesFromConfig(): void
+    {
+        $desired = collect(config('adsa.packages', []));
+        if ($desired->isEmpty()) return;
+
+        $desiredNames = $desired->pluck('name')->all();
+
+        // Hapus paket yang sudah tidak dipakai (mis. Hiace lama)
+        Package::whereNotIn('name', $desiredNames)->delete();
+
+        foreach ($desired as $p) {
+            $existing = Package::where('name', $p['name'])->first();
+            Package::updateOrCreate(
+                ['name' => $p['name']],
+                [
+                    'price' => $p['price'],
+                    'unit'  => $p['unit'],
+                    'units' => $p['units'] ?? null,
+                    'photo' => $existing?->photo ?: ($p['photo'] ?? null),
+                ]
+            );
+        }
+    }
 
     public function book(Request $r) {
         $data = $r->validate([

@@ -16,6 +16,7 @@ return new class extends Migration {
             $t->string('photo')->nullable();
             $t->timestamps();
         });
+
         foreach (config('adsa.packages') as $p) {
             DB::table('packages')->insert(array_merge($p, [
                 'created_at' => now(),
@@ -23,5 +24,9 @@ return new class extends Migration {
             ]));
         }
     }
-    public function down(): void { Schema::dropIfExists('packages'); }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('packages');
+    }
 };

@@ -22,8 +22,7 @@ class AmbilFoto extends Command
             if (!glob(public_path("uploads/$slot.*"))) $this->unduh($cari, $slot);
         }
 
-        $kata = ['Bromo' => 'Bromo Tengger caldera', 'Jogja' => 'Prambanan temple', 'Bali' => 'Ulun Danu Bratan temple',
-            'Commuter' => 'Toyota HiAce van', 'Premio' => 'Toyota HiAce H300', 'Elf' => 'Isuzu Elf microbus'];
+        $kata = ['Bromo' => 'Bromo Tengger caldera', 'Jogja' => 'Prambanan temple', 'Bali' => 'Ulun Danu Bratan temple', 'Commuter' => 'Toyota HiAce van', 'Premio' => 'Toyota Innova', 'Elf' => 'Isuzu Elf microbus', 'Bus' => 'tourist bus Indonesia'];
         foreach (Package::whereNull('photo')->get() as $p) {
             foreach ($kata as $k => $cari) {
                 if (str_contains($p->name, $k)) {
